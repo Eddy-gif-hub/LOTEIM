@@ -39,3 +39,42 @@ La planificación y documentación de las funcionalidades del sistema se encuent
 
 ## Autor
 Proyecto académico desarrollado individualmente.
+
+## Desarrollo del sistema
+
+El desarrollo de LOTEIM se realizará utilizando el lenguaje Go (Golang) y Visual Studio Code, aplicando los conocimientos adquiridos en las unidades académicas.
+
+### Unidad 1 y Unidad 2
+Se utilizarán los siguientes contenidos:
+- Sintaxis de Go.
+- Condicionales y estructuras iterativas.
+- Funciones y paquetes.
+- Arrays, slices y maps.
+
+### Unidad 3: Programación orientada a objetos en Go
+
+Se incorporarán los siguientes conceptos:
+
+**1. Encapsulación**
+- Protección de los atributos de las estructuras.
+- Implementación de métodos setter.
+- Validación de datos antes de modificar los atributos.
+
+**2. Manejo de errores**
+- Validación de precios y cantidades.
+- Control de códigos duplicados.
+- Gestión de errores en las operaciones del sistema.
+
+**3. Interfaces**
+- Creación de interfaces para definir comportamientos.
+- Implementación de interfaces en las estructuras.
+- Aplicación del polimorfismo mediante interfaces.
+
+### Enfoque de programación
+
+El sistema aplicará programación funcional en las operaciones correspondientes, procurando utilizar funciones reutilizables, cálculos independientes y separación de responsabilidades.
+
+### Entorno de desarrollo
+- Lenguaje: Go (Golang).
+- IDE: Visual Studio Code.
+- Control de versiones: Git y GitHub.
