@@ -2,8 +2,11 @@ package main
 
 import (
 	"fmt"
+	"loteim/carrito"
 	"loteim/clientes"
 	"loteim/gestion_clientes"
+	"loteim/gestion_materiales"
+	"loteim/materiales"
 	"loteim/modelos"
 	"loteim/productos"
 )
@@ -273,5 +276,193 @@ func main() {
 
 	// Mostramos el catalogo actualizado.
 	gestion_clientes.MostrarClientes(catalogoClientes)
+
+	// ========================================
+	// PRUEBAS DEL MODULO DE INVENTARIO
+	// ========================================
+
+	// Creamos una lista para almacenar los materiales.
+	var catalogoMateriales []*materiales.Material
+
+	// Creamos un nuevo material.
+	materialTela := materiales.NuevoMaterial(
+		"MAT001",
+		"Tela blanca",
+		"metros",
+		20,
+	)
+
+	// Registramos el material en el inventario.
+	catalogoMateriales, errMaterial := gestion_materiales.RegistrarMaterial(
+		catalogoMateriales,
+		materialTela,
+	)
+
+	// Comprobamos si ocurrió algún error.
+	if errMaterial != nil {
+		fmt.Println("Error al registrar material:", errMaterial)
+	} else {
+		fmt.Println("\nMaterial registrado correctamente.")
+	}
+
+	// Mostramos el inventario registrado.
+	gestion_materiales.MostrarMateriales(catalogoMateriales)
+
+	// Buscamos un material mediante su código.
+	materialEncontrado, errBusqueda := gestion_materiales.BuscarMaterial(
+		catalogoMateriales,
+		"MAT001",
+	)
+
+	// Comprobamos si encontramos el material.
+	if errBusqueda != nil {
+		fmt.Println("Error al buscar material:", errBusqueda)
+	} else {
+		fmt.Println("\nMaterial encontrado:", materialEncontrado.GetNombre())
+	}
+
+	// Actualizamos la cantidad disponible del material.
+	errActualizacion := gestion_materiales.ActualizarCantidad(
+		catalogoMateriales,
+		"MAT001",
+		35,
+	)
+
+	// Comprobamos si ocurrió algún error.
+	if errActualizacion != nil {
+		fmt.Println("Error al actualizar cantidad:", errActualizacion)
+	} else {
+		fmt.Println("\nCantidad actualizada correctamente.")
+	}
+
+	// Mostramos nuevamente el inventario.
+	gestion_materiales.MostrarMateriales(catalogoMateriales)
+
+	// Probamos actualizar la cantidad con un valor negativo.
+	errActualizacion = gestion_materiales.ActualizarCantidad(
+		catalogoMateriales,
+		"MAT001",
+		-10,
+	)
+
+	// Comprobamos si el sistema rechaza la cantidad.
+	if errActualizacion != nil {
+		fmt.Println("\nValidacion correcta:", errActualizacion)
+	} else {
+		fmt.Println("\nLa cantidad se actualizo incorrectamente.")
+	}
+
+	// Mostramos nuevamente el inventario.
+	gestion_materiales.MostrarMateriales(catalogoMateriales)
+
+	// Eliminamos un material mediante su codigo.
+	catalogoMateriales, errEliminacion := gestion_materiales.EliminarMaterial(
+		catalogoMateriales,
+		"MAT001",
+	)
+
+	// Comprobamos si ocurrio algun error.
+	if errEliminacion != nil {
+		fmt.Println("\nError al eliminar material:", errEliminacion)
+	} else {
+		fmt.Println("\nMaterial eliminado correctamente.")
+	}
+
+	// Mostramos el inventario actualizado.
+	gestion_materiales.MostrarMateriales(catalogoMateriales)
+
+	// ========================================
+	// REGISTRAR PRODUCTO PARA LA PRUEBA
+	// ========================================
+
+	productoPrueba := modelos.NuevoProducto(
+		"P002",
+		"Cortina Zebra",
+		"Cortinas",
+	)
+
+	errPrecio := productoPrueba.SetPrecio(50)
+
+	if errPrecio != nil {
+		fmt.Println("Error al establecer precio:", errPrecio)
+	} else {
+		var errRegistro error
+
+		catalogo, errRegistro = productos.RegistrarProducto(
+			catalogo,
+			productoPrueba,
+		)
+
+		if errRegistro != nil {
+			fmt.Println("Error al registrar producto:", errRegistro)
+		} else {
+			fmt.Println("\nProducto de prueba registrado correctamente.")
+		}
+	}
+
+	// ========================================
+	// PRUEBAS DEL MODULO DE CARRITO
+	// ========================================
+
+	// Creamos un carrito vacío.
+	miCarrito := carrito.NuevoCarrito()
+
+	// Buscamos el producto P001 en el catálogo.
+	productoCarrito, errCarrito := productos.BuscarProducto(catalogo, "P002")
+
+	// Comprobamos si encontramos el producto.
+	if errCarrito != nil {
+		fmt.Println("\nError al buscar producto para el carrito:", errCarrito)
+	} else {
+
+		// Agregamos dos unidades al carrito.
+		errCarrito = miCarrito.AgregarProducto(productoCarrito, 2)
+
+		if errCarrito != nil {
+			fmt.Println("Error al agregar producto:", errCarrito)
+		} else {
+			fmt.Println("\nProducto agregado al carrito correctamente.")
+		}
+
+		// Mostramos el carrito.
+		miCarrito.MostrarCarrito()
+
+		// Calculamos el total de la compra.
+		fmt.Println("Total de la compra:", miCarrito.CalcularTotal())
+	}
+
+	// Actualizamos la cantidad del producto en el carrito.
+	errActualizacionCarrito := miCarrito.ActualizarCantidadProducto(
+		"P002",
+		3,
+	)
+
+	if errActualizacionCarrito != nil {
+		fmt.Println("Error al actualizar carrito:", errActualizacionCarrito)
+	} else {
+		fmt.Println("\nCantidad del carrito actualizada correctamente.")
+	}
+
+	// Mostramos el carrito actualizado.
+	miCarrito.MostrarCarrito()
+
+	// Calculamos el nuevo total.
+	fmt.Println("Nuevo total:", miCarrito.CalcularTotal())
+
+	// Eliminamos el producto del carrito.
+	errEliminacionCarrito := miCarrito.EliminarProducto("P002")
+
+	// Comprobamos si ocurrio algun error.
+	if errEliminacionCarrito != nil {
+		fmt.Println("Error al eliminar del carrito:", errEliminacionCarrito)
+	} else {
+		fmt.Println("\nProducto eliminado del carrito correctamente.")
+	}
+
+	// Mostramos el carrito actualizado.
+	miCarrito.MostrarCarrito()
+
+	// Comprobamos el total despues de eliminar el producto.
+	fmt.Println("Total despues de eliminar:", miCarrito.CalcularTotal())
 
 }
