@@ -12,13 +12,32 @@ type Material struct {
 }
 
 // NuevoMaterial crea un material con sus datos iniciales.
-func NuevoMaterial(codigo, nombre, unidad string, cantidad float64) *Material {
+
+// NuevoMaterial crea un material con sus datos iniciales.
+func NuevoMaterial(codigo, nombre, unidad string, cantidad float64) (*Material, error) {
+
+	if codigo == "" {
+		return nil, errors.New("el codigo no puede estar vacio")
+	}
+
+	if nombre == "" {
+		return nil, errors.New("el nombre no puede estar vacio")
+	}
+
+	if unidad == "" {
+		return nil, errors.New("la unidad no puede estar vacia")
+	}
+
+	if cantidad < 0 {
+		return nil, errors.New("la cantidad no puede ser negativa")
+	}
+
 	return &Material{
 		codigo:   codigo,
 		nombre:   nombre,
 		unidad:   unidad,
 		cantidad: cantidad,
-	}
+	}, nil
 }
 
 // GetCodigo permite consultar el código del material.

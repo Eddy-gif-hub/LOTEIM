@@ -10,8 +10,17 @@ import (
 // Verifica que no exista otro material con el mismo código.
 func RegistrarMaterial(lista []*materiales.Material, nuevo *materiales.Material) ([]*materiales.Material, error) {
 
-	// Recorre los materiales registrados.
+	// Comprobamos que el nuevo material exista.
+	if nuevo == nil {
+		return lista, errors.New("el material no puede estar vacio")
+	}
+
+	// Recorremos los materiales registrados.
 	for _, material := range lista {
+
+		if material == nil {
+			continue
+		}
 
 		// Comprueba si el código ya existe.
 		if material.GetCodigo() == nuevo.GetCodigo() {
@@ -28,7 +37,6 @@ func RegistrarMaterial(lista []*materiales.Material, nuevo *materiales.Material)
 // MostrarMateriales muestra todos los materiales del inventario.
 func MostrarMateriales(lista []*materiales.Material) {
 
-	// Comprueba si el inventario está vacío.
 	if len(lista) == 0 {
 		fmt.Println("No hay materiales registrados.")
 		return
@@ -36,8 +44,12 @@ func MostrarMateriales(lista []*materiales.Material) {
 
 	fmt.Println("\n--- INVENTARIO DE MATERIALES ---")
 
-	// Recorre y muestra cada material registrado.
 	for _, material := range lista {
+
+		if material == nil {
+			continue
+		}
+
 		fmt.Println("Codigo:", material.GetCodigo())
 		fmt.Println("Nombre:", material.GetNombre())
 		fmt.Println("Unidad:", material.GetUnidad())
@@ -49,16 +61,17 @@ func MostrarMateriales(lista []*materiales.Material) {
 // BuscarMaterial busca un material mediante su código.
 func BuscarMaterial(lista []*materiales.Material, codigo string) (*materiales.Material, error) {
 
-	// Recorre los materiales registrados.
 	for _, material := range lista {
 
-		// Compara el código solicitado con el código registrado.
+		if material == nil {
+			continue
+		}
+
 		if material.GetCodigo() == codigo {
 			return material, nil
 		}
 	}
 
-	// Devuelve un error si no encuentra el material.
 	return nil, errors.New("material no encontrado")
 }
 
@@ -83,25 +96,18 @@ func ActualizarCantidad(lista []*materiales.Material, codigo string, nuevaCantid
 // EliminarMaterial retira un material del inventario.
 func EliminarMaterial(lista []*materiales.Material, codigo string) ([]*materiales.Material, error) {
 
-	// Creamos una nueva lista para conservar los materiales.
-	var nuevaLista []*materiales.Material
-
-	// Variable que indica si encontramos el material.
+	nuevaLista := []*materiales.Material{}
 	encontrado := false
 
-	// Recorremos todos los materiales registrados.
 	for _, material := range lista {
 
-		// Comprobamos si el código coincide.
-		if material.GetCodigo() == codigo {
+		if material != nil && material.GetCodigo() == codigo {
 			encontrado = true
 		} else {
-			// Conservamos los materiales que no se eliminan.
 			nuevaLista = append(nuevaLista, material)
 		}
 	}
 
-	// Verificamos si encontramos el material.
 	if !encontrado {
 		return lista, errors.New("material no encontrado")
 	}

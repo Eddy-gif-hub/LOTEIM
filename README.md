@@ -309,10 +309,32 @@ Esto permite conservar los avances del desarrollo y mantener un historial de mod
 - Menú principal de consola.
 - Integración y pruebas generales.
 
-## Conclusión
+
+**1.1. Funcionalidades implementadas y probadas:**
+
+1. Gestión de productos.
+2. Gestión de clientes.
+3. Gestión de inventario de materiales.
+4. Carrito de compras.
+5. Gestión de pedidos.
+6. Gestión de ventas.
+7. Validación de datos y control de errores.
+8. Aplicación de encapsulamiento mediante estructuras y métodos.
+9. Implementación de interfaces y polimorfismo.
+
+**1.2. Funcionalidades pendientes:**
+
+1. Integración del inventario de materiales con los pedidos.
+2. Menú principal de consola para acceder a los módulos.
+3. Pruebas generales de integración del sistema.
+4. Mejoras en las operaciones y validaciones de los módulos.
+
+## 2. Conclusión
 
 LOTEIM es un proyecto académico desarrollado en Go que busca aplicar los conocimientos adquiridos durante las unidades de programación.
 
 Su estructura modular permite separar las responsabilidades de cada parte del sistema y facilita su desarrollo progresivo.
 
-Mediante este proyecto se ponen en práctica conceptos como estructuras, funciones, métodos, paquetes, slices, encapsulamiento, validaciones y manejo de errores.
+Mediante este proyecto se ponen en práctica conceptos como estructuras, funciones, métodos, paquetes, slices, encapsulamiento, validaciones, manejo de errores, interfaces y polimorfismo.
+
+Además, se aplican principios de programación funcional en las operaciones correspondientes, utilizando funciones reutilizables y separando las responsabilidades del sistema.

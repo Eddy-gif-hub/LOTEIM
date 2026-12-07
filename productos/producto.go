@@ -8,10 +8,23 @@ import (
 
 // RegistrarProducto agrega un producto al catalogo.
 // Antes de registrarlo, comprueba que su codigo no exista.
+
+// RegistrarProducto agrega un producto al catalogo.
+// Antes de registrarlo, comprueba que su codigo no exista.
 func RegistrarProducto(lista []*modelos.Producto, nuevo *modelos.Producto) ([]*modelos.Producto, error) {
+
+	// Comprobamos que el nuevo producto exista.
+	if nuevo == nil {
+		return lista, errors.New("el producto no puede estar vacio")
+	}
 
 	// Recorremos los productos que ya estan registrados.
 	for _, producto := range lista {
+
+		// Comprobamos que el producto existente no sea nulo.
+		if producto == nil {
+			continue
+		}
 
 		// Comparamos el codigo del producto existente con el nuevo.
 		if producto.GetCodigo() == nuevo.GetCodigo() {
@@ -70,6 +83,7 @@ func BuscarProducto(lista []*modelos.Producto, codigo string) (*modelos.Producto
 
 // ActualizarPrecio modifica el precio de un producto.
 // Primero busca el producto mediante su codigo.
+
 func ActualizarPrecio(lista []*modelos.Producto, codigo string, nuevoPrecio float64) error {
 	// Buscamos el producto utilizando su codigo.
 	producto, err := BuscarProducto(lista, codigo)

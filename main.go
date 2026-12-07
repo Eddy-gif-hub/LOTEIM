@@ -8,7 +8,9 @@ import (
 	"loteim/gestion_materiales"
 	"loteim/materiales"
 	"loteim/modelos"
+	"loteim/pedidos"
 	"loteim/productos"
+	"loteim/ventas"
 )
 
 func main() {
@@ -116,14 +118,19 @@ func main() {
 
 	// Aquí está todo tu código de productos.
 
+	// CATALOGO DEL CLIENTE
 	// Aquí comienza la gestión de clientes.
-	cliente := clientes.NuevoCliente(
-		"1723456789",
-		"Juan Perez",
-		"juan@gmail.com",
+	cliente, err := clientes.NuevoCliente(
+		"1234567890",
+		"Nombre del cliente",
+		"correo@ejemplo.com",
 		"0991234567",
 	)
 
+	if err != nil {
+		fmt.Println("Error al crear el cliente:", err)
+		return
+	}
 	// Creamos el catálogo de clientes.
 	var catalogoClientes []*clientes.Cliente
 
@@ -137,27 +144,35 @@ func main() {
 		fmt.Println("Cliente registrado correctamente.")
 	}
 
-	// Creamos un segundo cliente con la misma identificacion.
-	clienteDuplicado := clientes.NuevoCliente(
-		"1723456789",
-		"Maria Lopez",
-		"maria@gmail.com",
-		"0987654321",
+	// Creamos un segundo cliente con la misma identificación.
+	segundoCliente, err := clientes.NuevoCliente(
+		"1234567890",
+		"Cliente de prueba",
+		"prueba@correo.com",
+		"0991234567",
 	)
 
-	// Intentamos registrar el segundo cliente.
-	catalogoClientes, err = gestion_clientes.RegistrarCliente(catalogoClientes, clienteDuplicado)
-
-	// Comprobamos si la identificacion esta repetida.
 	if err != nil {
-		fmt.Println("No se pudo registrar:", err)
+		fmt.Println("Error al crear el cliente:", err)
+	} else {
+		// Intentamos registrar el segundo cliente.
+		catalogoClientes, err = gestion_clientes.RegistrarCliente(
+			catalogoClientes,
+			segundoCliente,
+		)
+
+		if err != nil {
+			fmt.Println("Error al registrar el segundo cliente:", err)
+		} else {
+			fmt.Println("Segundo cliente registrado correctamente.")
+		}
 	}
 
 	// Mostramos el catálogo.
 	gestion_clientes.MostrarClientes(catalogoClientes)
 
 	// Buscamos un cliente utilizando su identificacion.
-	clienteEncontrado, err := gestion_clientes.BuscarCliente(catalogoClientes, "1723456789")
+	clienteEncontrado, err := gestion_clientes.BuscarCliente(catalogoClientes, "1234567890")
 
 	// Comprobamos si el cliente fue encontrado.
 	if err != nil {
@@ -175,7 +190,7 @@ func main() {
 	// Actualizamos el nombre del cliente.
 	err = gestion_clientes.ActualizarNombre(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 		"Juan Carlos Perez",
 	)
 
@@ -189,7 +204,7 @@ func main() {
 	// Buscamos nuevamente al cliente para verificar el cambio.
 	clienteEncontrado, err = gestion_clientes.BuscarCliente(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 	)
 
 	// Mostramos el nuevo nombre.
@@ -200,7 +215,7 @@ func main() {
 	// Intentamos actualizar el nombre con un valor vacio.
 	err = gestion_clientes.ActualizarNombre(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 		"",
 	)
 
@@ -214,11 +229,9 @@ func main() {
 	// Actualizamos el correo del cliente.
 	err = gestion_clientes.ActualizarCorreo(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 		"juancarlos@gmail.com",
 	)
-
-	// Comprobamos si ocurrio algun error.
 	if err != nil {
 		fmt.Println("Error al actualizar correo:", err)
 	} else {
@@ -228,7 +241,7 @@ func main() {
 	// Buscamos nuevamente al cliente.
 	clienteEncontrado, err = gestion_clientes.BuscarCliente(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 	)
 
 	// Mostramos el nuevo correo.
@@ -239,7 +252,7 @@ func main() {
 	// Actualizamos el telefono del cliente.
 	err = gestion_clientes.ActualizarTelefono(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 		"0987654321",
 	)
 
@@ -253,7 +266,7 @@ func main() {
 	// Buscamos nuevamente al cliente.
 	clienteEncontrado, err = gestion_clientes.BuscarCliente(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 	)
 
 	// Mostramos el nuevo telefono.
@@ -264,7 +277,7 @@ func main() {
 	// Eliminamos un cliente utilizando su identificacion.
 	catalogoClientes, err = gestion_clientes.EliminarCliente(
 		catalogoClientes,
-		"1723456789",
+		"1234567890",
 	)
 
 	// Comprobamos si ocurrio algun error.
@@ -277,6 +290,8 @@ func main() {
 	// Mostramos el catalogo actualizado.
 	gestion_clientes.MostrarClientes(catalogoClientes)
 
+	// CATALOGO DE INVENTARIO DE MATERIALES
+
 	// ========================================
 	// PRUEBAS DEL MODULO DE INVENTARIO
 	// ========================================
@@ -285,18 +300,24 @@ func main() {
 	var catalogoMateriales []*materiales.Material
 
 	// Creamos un nuevo material.
-	materialTela := materiales.NuevoMaterial(
+	materialTela, err := materiales.NuevoMaterial(
 		"MAT001",
 		"Tela blanca",
 		"metros",
 		20,
 	)
-
 	// Registramos el material en el inventario.
 	catalogoMateriales, errMaterial := gestion_materiales.RegistrarMaterial(
 		catalogoMateriales,
 		materialTela,
 	)
+
+	// Comprobamos si ocurrió algún error.
+	if err != nil {
+		fmt.Println("Error al crear el material:", err)
+	} else {
+		fmt.Println("Material creado correctamente.")
+	}
 
 	// Comprobamos si ocurrió algún error.
 	if errMaterial != nil {
@@ -407,7 +428,7 @@ func main() {
 	// Creamos un carrito vacío.
 	miCarrito := carrito.NuevoCarrito()
 
-	// Buscamos el producto P001 en el catálogo.
+	// Buscamos el producto P002 en el catálogo.
 	productoCarrito, errCarrito := productos.BuscarProducto(catalogo, "P002")
 
 	// Comprobamos si encontramos el producto.
@@ -448,6 +469,170 @@ func main() {
 
 	// Calculamos el nuevo total.
 	fmt.Println("Nuevo total:", miCarrito.CalcularTotal())
+
+	// ==========================================
+	// PRUEBA DEL MODULO DE PEDIDOS
+	// ==========================================
+
+	// Creamos los catalogos de pedidos y ventas.
+	var catalogoPedidos []*pedidos.Pedido
+	var catalogoVentas []*ventas.Venta
+
+	// Creamos un pedido con el cliente y el carrito existentes.
+	pedido, err := pedidos.NuevoPedido("PED001", cliente, miCarrito)
+
+	if err != nil {
+		fmt.Println("Error al crear el pedido:", err)
+	} else {
+		fmt.Println("\nPedido creado correctamente.")
+
+		// Calculamos el total del pedido.
+		err = pedido.CalcularTotalPedido()
+
+		if err != nil {
+			fmt.Println("Error al calcular el pedido:", err)
+		} else {
+			// Mostramos el resumen mediante la interfaz.
+			pedidos.MostrarResumenPedido(pedido)
+
+			// Registramos el pedido en el catalogo.
+			catalogoPedidos, err = pedidos.RegistrarPedido(catalogoPedidos, pedido)
+
+			if err != nil {
+				fmt.Println("Error al registrar el pedido:", err)
+			} else {
+				fmt.Println("Pedido registrado en el catalogo correctamente.")
+
+				// Mostramos todos los pedidos registrados.
+				pedidos.MostrarPedidos(catalogoPedidos)
+
+				// Buscamos el pedido utilizando su codigo.
+				pedidoEncontrado, err := pedidos.BuscarPedido(catalogoPedidos, "PED001")
+
+				if err != nil {
+					fmt.Println("Error al buscar el pedido:", err)
+				} else {
+					fmt.Println("\nPedido encontrado correctamente.")
+					fmt.Println("Codigo:", pedidoEncontrado.GetCodigo())
+					fmt.Println("Cliente:", pedidoEncontrado.GetCliente().GetNombre())
+					fmt.Println("Total:", pedidoEncontrado.GetTotal())
+					fmt.Println("Estado:", pedidoEncontrado.GetEstado())
+				}
+
+				// Intentamos registrar otro pedido con el mismo codigo.
+				// Esta prueba se realiza antes de eliminar el pedido original.
+				pedidoDuplicado, errDuplicado := pedidos.NuevoPedido("PED001", cliente, miCarrito)
+
+				if errDuplicado != nil {
+					fmt.Println("Error al crear el pedido duplicado:", errDuplicado)
+				} else {
+					_, errDuplicado = pedidos.RegistrarPedido(catalogoPedidos, pedidoDuplicado)
+
+					if errDuplicado != nil {
+						fmt.Println("Validacion de pedido duplicado:", errDuplicado)
+					} else {
+						fmt.Println("Error: se permitio registrar un codigo de pedido duplicado.")
+					}
+				}
+
+				// Actualizamos el estado del pedido.
+				err = pedidos.ActualizarEstadoPedido(catalogoPedidos, "PED001", "En preparación")
+
+				if err != nil {
+					fmt.Println("Error al actualizar el pedido:", err)
+				} else {
+					fmt.Println("\nEstado del pedido actualizado correctamente.")
+				}
+
+				// Creamos una venta solamente si el pedido tiene un total valido.
+				venta, errVenta := ventas.NuevaVenta("VEN001", pedido)
+
+				if errVenta != nil {
+					fmt.Println("Error al crear la venta:", errVenta)
+				} else {
+					fmt.Println("\nVenta creada correctamente.")
+					ventas.MostrarResumenVenta(venta)
+
+					// Registramos la venta en el catalogo.
+					catalogoVentas, err = ventas.RegistrarVenta(catalogoVentas, venta)
+
+					if err != nil {
+						fmt.Println("Error al registrar la venta:", err)
+					} else {
+						fmt.Println("Venta registrada correctamente.")
+
+						// Mostramos las ventas registradas.
+						fmt.Println("\n========== LISTADO DE VENTAS ==========")
+						ventas.MostrarVentas(catalogoVentas)
+
+						// Buscamos una venta utilizando su codigo.
+						ventaEncontrada, err := ventas.BuscarVenta(catalogoVentas, "VEN001")
+
+						if err != nil {
+							fmt.Println("Error al buscar la venta:", err)
+						} else {
+							fmt.Println("\nVenta encontrada correctamente.")
+							fmt.Println("Codigo:", ventaEncontrada.GetCodigo())
+							fmt.Println("Total:", ventaEncontrada.GetTotal())
+							fmt.Println("Estado:", ventaEncontrada.GetEstado())
+
+							// Actualizamos el estado de la venta.
+							err = ventas.ActualizarEstadoVenta(catalogoVentas, "VEN001", "Completada")
+
+							if err != nil {
+								fmt.Println("Error al actualizar la venta:", err)
+							} else {
+								fmt.Println("\nEstado de la venta actualizado correctamente.")
+
+								// Buscamos nuevamente la venta para comprobar el cambio.
+								ventaEncontrada, err = ventas.BuscarVenta(catalogoVentas, "VEN001")
+
+								if err != nil {
+									fmt.Println("Error al consultar la venta:", err)
+								} else {
+									fmt.Println("Nuevo estado de la venta:", ventaEncontrada.GetEstado())
+								}
+							}
+						}
+
+						// Eliminamos la venta del catalogo.
+						catalogoVentas, err = ventas.EliminarVenta(catalogoVentas, "VEN001")
+
+						if err != nil {
+							fmt.Println("Error al eliminar la venta:", err)
+						} else {
+							fmt.Println("\nVenta eliminada correctamente.")
+						}
+
+						// Comprobamos que ya no existan ventas registradas.
+						fmt.Println("\n========== VENTAS DESPUES DE ELIMINAR ==========")
+						ventas.MostrarVentas(catalogoVentas)
+					}
+				}
+
+				// Buscamos nuevamente el pedido para comprobar su estado.
+				pedidoEncontrado, err = pedidos.BuscarPedido(catalogoPedidos, "PED001")
+
+				if err != nil {
+					fmt.Println("Error al consultar el pedido:", err)
+				} else {
+					fmt.Println("Estado actual del pedido:", pedidoEncontrado.GetEstado())
+				}
+
+				// Eliminamos el pedido del catalogo.
+				catalogoPedidos, err = pedidos.EliminarPedido(catalogoPedidos, "PED001")
+
+				if err != nil {
+					fmt.Println("Error al eliminar el pedido:", err)
+				} else {
+					fmt.Println("\nPedido eliminado correctamente.")
+				}
+
+				// Mostramos el catalogo actualizado.
+				pedidos.MostrarPedidos(catalogoPedidos)
+			}
+		}
+	}
 
 	// Eliminamos el producto del carrito.
 	errEliminacionCarrito := miCarrito.EliminarProducto("P002")

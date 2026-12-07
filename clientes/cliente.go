@@ -14,15 +14,34 @@ type Cliente struct {
 }
 
 // NuevoCliente crea un cliente con sus datos iniciales.
-func NuevoCliente(identificacion, nombre, correo, telefono string) *Cliente {
+func NuevoCliente(identificacion, nombre, correo, telefono string) (*Cliente, error) {
 
-	// Creamos y devolvemos un nuevo cliente.
+	if identificacion == "" {
+		return nil, errors.New("la identificacion no puede estar vacia")
+	}
+
+	if nombre == "" {
+		return nil, errors.New("el nombre no puede estar vacio")
+	}
+
+	if correo == "" {
+		return nil, errors.New("el correo no puede estar vacio")
+	}
+
+	if !strings.Contains(correo, "@") {
+		return nil, errors.New("el correo debe contener @")
+	}
+
+	if telefono == "" {
+		return nil, errors.New("el telefono no puede estar vacio")
+	}
+
 	return &Cliente{
 		identificacion: identificacion,
 		nombre:         nombre,
 		correo:         correo,
 		telefono:       telefono,
-	}
+	}, nil
 }
 
 // GetIdentificacion permite consultar la identificacion del cliente.

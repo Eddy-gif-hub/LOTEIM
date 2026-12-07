@@ -26,10 +26,10 @@ func NuevoItemCarrito(producto *modelos.Producto, cantidad float64) (*ItemCarrit
 		return nil, errors.New("la cantidad debe ser mayor a cero")
 	}
 
-	// Crea el elemento del carrito.
+	// Crea y devuelve un puntero (*ItemCarrito) al nuevo elemento en memoria, con error nil (sin fallos).
 	return &ItemCarrito{
-		producto: producto,
-		cantidad: cantidad,
+		producto: producto, // Asigna el puntero al producto ya validado.
+		cantidad: cantidad, // Asigna la cantidad validada (> 0).
 	}, nil
 }
 
@@ -80,13 +80,27 @@ func NuevoCarrito() *Carrito {
 // AgregarProducto incorpora un producto al carrito.
 func (c *Carrito) AgregarProducto(producto *modelos.Producto, cantidad float64) error {
 
+	// Verifica que el carrito exista.
+	if c == nil {
+		return errors.New("el carrito no puede estar vacio")
+	}
+
 	// Verifica que el producto exista.
 	if producto == nil {
 		return errors.New("el producto no puede estar vacio")
 	}
 
-	// Busca si el producto ya está en el carrito.
+	// Comprueba que la cantidad sea mayor que cero.
+	if cantidad <= 0 {
+		return errors.New("la cantidad debe ser mayor a cero")
+	}
+
+	// Busca si el producto ya esta en el carrito.
 	for _, item := range c.items {
+
+		if item == nil || item.GetProducto() == nil {
+			continue
+		}
 
 		if item.GetProducto().GetCodigo() == producto.GetCodigo() {
 
@@ -148,6 +162,11 @@ func (c *Carrito) CalcularTotal() float64 {
 // EliminarProducto retira un producto del carrito.
 func (c *Carrito) EliminarProducto(codigo string) error {
 
+	// Comprobamos que el carrito exista.
+	if c == nil {
+		return errors.New("el carrito no puede estar vacio")
+	}
+
 	// Creamos una nueva lista para conservar los productos.
 	var nuevaLista []*ItemCarrito
 
@@ -157,9 +176,11 @@ func (c *Carrito) EliminarProducto(codigo string) error {
 	// Recorremos los elementos del carrito.
 	for _, item := range c.items {
 
-		// Comparamos el código del producto.
-		if item.GetProducto().GetCodigo() == codigo {
+		if item != nil && item.GetProducto() != nil &&
+			item.GetProducto().GetCodigo() == codigo {
+
 			encontrado = true
+
 		} else {
 			// Conservamos los productos que no se eliminan.
 			nuevaLista = append(nuevaLista, item)

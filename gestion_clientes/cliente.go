@@ -9,39 +9,43 @@ import (
 // RegistrarCliente agrega un cliente al catalogo.
 // Comprueba que su identificacion no este repetida.
 func RegistrarCliente(lista []*clientes.Cliente, nuevo *clientes.Cliente) ([]*clientes.Cliente, error) {
-	// Recorremos los clientes que ya estan registrados.
+
+	if nuevo == nil {
+		return lista, errors.New("el cliente no puede estar vacio")
+	}
+
 	for _, cliente := range lista {
 
-		// Comparamos las identificaciones.
-		if cliente.GetIdentificacion() == nuevo.GetIdentificacion() {
+		if cliente == nil {
+			continue
+		}
 
-			// Si la identificacion existe, devolvemos un error.
+		if cliente.GetIdentificacion() == nuevo.GetIdentificacion() {
 			return lista, errors.New("la identificacion ya esta registrada")
 		}
 	}
-	// Si la identificacion no esta repetida, agregamos el cliente.
+
 	lista = append(lista, nuevo)
 
-	// Devolvemos la lista actualizada y sin errores.
 	return lista, nil
 }
 
 // MostrarClientes muestra todos los clientes registrados.
 func MostrarClientes(lista []*clientes.Cliente) {
 
-	// Comprobamos si no hay clientes registrados.
 	if len(lista) == 0 {
 		fmt.Println("No hay clientes registrados.")
 		return
 	}
 
-	// Mostramos el titulo del catalogo.
 	fmt.Println("\n===== CATALOGO DE CLIENTES =====")
 
-	// Recorremos todos los clientes registrados.
 	for _, cliente := range lista {
 
-		// Mostramos los datos utilizando los getters.
+		if cliente == nil {
+			continue
+		}
+
 		fmt.Println("Identificacion:", cliente.GetIdentificacion())
 		fmt.Println("Nombre:", cliente.GetNombre())
 		fmt.Println("Correo:", cliente.GetCorreo())
@@ -52,18 +56,18 @@ func MostrarClientes(lista []*clientes.Cliente) {
 
 // BuscarCliente busca un cliente utilizando su identificacion.
 func BuscarCliente(lista []*clientes.Cliente, identificacion string) (*clientes.Cliente, error) {
-	// Recorremos todos los clientes registrados.
+
 	for _, cliente := range lista {
 
-		// Comparamos la identificacion del cliente.
-		if cliente.GetIdentificacion() == identificacion {
+		if cliente == nil {
+			continue
+		}
 
-			// Si encontramos coincidencia, devolvemos el cliente.
+		if cliente.GetIdentificacion() == identificacion {
 			return cliente, nil
 		}
 	}
-	// Si terminamos el recorrido y no encontramos al cliente,
-	// devolvemos un error.
+
 	return nil, errors.New("cliente no encontrado")
 }
 
@@ -132,30 +136,22 @@ func ActualizarTelefono(lista []*clientes.Cliente, identificacion string, nuevoT
 
 // EliminarCliente elimina un cliente utilizando su identificacion.
 func EliminarCliente(lista []*clientes.Cliente, identificacion string) ([]*clientes.Cliente, error) {
-	// Creamos una nueva lista para conservar los clientes.
+
 	var nuevaLista []*clientes.Cliente
-	// Variable para comprobar si encontramos al cliente.
 	encontrado := false
 
-	// Recorremos todos los clientes registrados.
 	for _, cliente := range lista {
 
-		// Comprobamos si encontramos la identificacion que queremos eliminar.
-		if cliente.GetIdentificacion() == identificacion {
-
-			// Indicamos que encontramos al cliente.
+		if cliente != nil && cliente.GetIdentificacion() == identificacion {
 			encontrado = true
-
 		} else {
-
-			// Conservamos los clientes que no queremos eliminar.
 			nuevaLista = append(nuevaLista, cliente)
 		}
 	}
-	// Comprobamos si encontramos al cliente.
+
 	if !encontrado {
 		return lista, errors.New("cliente no encontrado")
 	}
-	// Devolvemos la nueva lista sin el cliente eliminado.
+
 	return nuevaLista, nil
 }
