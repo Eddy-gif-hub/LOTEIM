@@ -1,14 +1,27 @@
 # LOTEIM — Sistema de Gestión de E-commerce
 
-## Descripción
-LOTEIM es un sistema de gestión de comercio electrónico desarrollado para administrar la comercialización de cortinas, pérgolas y toldos.
+## 1. Descripción del proyecto
 
-El sistema permitirá gestionar productos, clientes, inventario de materiales, carritos de compra, pedidos y ventas.
+LOTEIM es un sistema de gestión de comercio electrónico desarrollado en Go (Golang), orientado a administrar la comercialización de cortinas, pérgolas y toldos.
 
-## Objetivo
-Desarrollar un sistema utilizando Go (Golang), aplicando los conocimientos de programación de las unidades 1 y 2 y el paradigma de programación funcional.
+El sistema permite gestionar productos, clientes, inventario de materiales, carritos de compra, pedidos y ventas. Además, incorpora servicios web que permiten consultar y registrar información mediante solicitudes HTTP y datos en formato JSON.
 
-## Productos
+## 2. Objetivo
+
+Desarrollar un sistema de gestión de comercio electrónico utilizando Go (Golang), aplicando los conocimientos adquiridos durante las unidades académicas 1, 2, 3 y 4, incluyendo programación funcional, estructuras, métodos, interfaces, manejo de errores, concurrencia y servicios web.
+
+## 3. Información del proyecto
+
+- **Nombre:** LOTEIM.
+- **Tipo:** Proyecto académico individual.
+- **Institución:** Universidad Internacional del Ecuador (UIDE).
+- **Carrera:** Ingeniería en Sistemas.
+- **Lenguaje:** Go (Golang).
+- **Entorno de desarrollo:** Visual Studio Code.
+- **Fecha de entrega:** 13 de diciembre de 2026.
+
+## 4. Productos comercializados
+
 - Cortinas zebra.
 - Cortinas tradicionales.
 - Cortinas paneladas.
@@ -18,72 +31,24 @@ Desarrollar un sistema utilizando Go (Golang), aplicando los conocimientos de pr
 - Pérgolas.
 - Toldos.
 
-## Tecnologías
-- Go (Golang).
-- Visual Studio Code.
-- Git y GitHub.
+## 5. Tecnologías utilizadas
 
-## Paradigma de programación
-El sistema aplicará principios de programación funcional en las operaciones correspondientes, mediante funciones reutilizables, cálculos independientes y separación de responsabilidades.
+- Go (Golang): desarrollo de la lógica del sistema.
+- Visual Studio Code: entorno de programación.
+- Git: control de versiones.
+- GitHub: alojamiento del repositorio.
+- HTTP: comunicación mediante servicios web.
+- JSON: intercambio y representación de datos.
 
-## Módulos
-1. Gestión de productos.
-2. Gestión de clientes.
-3. Gestión de inventario.
-4. Carrito de compras.
-5. Gestión de pedidos.
-6. Gestión de ventas.
+## 6. Paradigma de programación
 
-## Documentación
-La planificación y documentación de las funcionalidades del sistema se encuentran en la carpeta `documentacion/`.
+El sistema aplica principios de programación funcional en las operaciones correspondientes, mediante funciones reutilizables, cálculos independientes, parámetros, valores de retorno y separación de responsabilidades.
 
-## Autor
-Proyecto académico desarrollado individualmente.
+También incorpora estructuras, métodos, encapsulación, interfaces y polimorfismo, utilizando los mecanismos propios del lenguaje Go.
 
-## Desarrollo del sistema
+## 7. Módulos del sistema
 
-El desarrollo de LOTEIM se realizará utilizando el lenguaje Go (Golang) y Visual Studio Code, aplicando los conocimientos adquiridos en las unidades académicas.
-
-### Unidad 1 y Unidad 2
-Se utilizarán los siguientes contenidos:
-- Sintaxis de Go.
-- Condicionales y estructuras iterativas.
-- Funciones y paquetes.
-- Arrays, slices y maps.
-
-### Unidad 3: Programación orientada a objetos en Go
-
-Se incorporarán los siguientes conceptos:
-
-**1. Encapsulación**
-- Protección de los atributos de las estructuras.
-- Implementación de métodos setter.
-- Validación de datos antes de modificar los atributos.
-
-**2. Manejo de errores**
-- Validación de precios y cantidades.
-- Control de códigos duplicados.
-- Gestión de errores en las operaciones del sistema.
-
-**3. Interfaces**
-- Creación de interfaces para definir comportamientos.
-- Implementación de interfaces en las estructuras.
-- Aplicación del polimorfismo mediante interfaces.
-
-### Enfoque de programación
-
-El sistema aplicará programación funcional en las operaciones correspondientes, procurando utilizar funciones reutilizables, cálculos independientes y separación de responsabilidades.
-
-### Entorno de desarrollo
-- Lenguaje: Go (Golang).
-- IDE: Visual Studio Code.
-- Control de versiones: Git y GitHub.
-
-## Módulos del sistema
-
-El sistema LOTEIM está organizado en diferentes módulos, cada uno encargado de una responsabilidad específica. Esta organización permite separar las operaciones, facilitar el mantenimiento y reutilizar el código.
-
-Los módulos contemplados en el proyecto son:
+El proyecto se encuentra organizado en los siguientes módulos:
 
 1. Gestión de productos.
 2. Gestión de clientes.
@@ -91,117 +56,69 @@ Los módulos contemplados en el proyecto son:
 4. Carrito de compras.
 5. Gestión de pedidos.
 6. Gestión de ventas.
+7. Concurrencia.
+8. Servicios web.
 
-## Estructura del proyecto
+### 7.1. Gestión de productos
 
-El proyecto utiliza una organización por paquetes de Go. Cada carpeta contiene archivos relacionados con una funcionalidad específica.
+Permite registrar, mostrar, buscar, actualizar y eliminar productos. También controla códigos duplicados y valida los precios.
 
-### Descripción de carpetas y archivos
+### 7.2. Gestión de clientes
 
-- **carrito/**: contiene la lógica del carrito de compras, incluyendo la incorporación de productos, actualización de cantidades, cálculo de subtotales y total de compra.
+Permite registrar clientes, consultar información, buscar por identificación, actualizar datos y eliminar registros.
 
-- **clientes/**: define la estructura Cliente y sus atributos, como identificación, nombre, correo electrónico y teléfono. También contiene métodos para consultar y modificar sus datos.
+### 7.3. Gestión de inventario de materiales
 
-- **gestion_clientes/**: contiene las operaciones para registrar, mostrar, buscar, actualizar y eliminar clientes. Incluye validaciones para evitar identificaciones duplicadas.
+Administra los materiales utilizados en la fabricación de productos, como telas, tubos de aluminio, cadenas, mecanismos, soportes, perfiles y lonas.
 
-- **materiales/**: define la estructura Material, que representa los materiales utilizados por la empresa. Contiene información como código, nombre, unidad de medida y cantidad disponible.
+Permite registrar materiales, consultar existencias, actualizar cantidades y eliminar registros.
 
-- **gestion_materiales/**: administra el inventario mediante operaciones de registro, consulta, búsqueda, actualización de cantidades y eliminación de materiales.
+### 7.4. Carrito de compras
 
-- **modelos/**: contiene las estructuras principales utilizadas para representar los datos del sistema, como Producto.
+Permite agregar productos, consultar su contenido, actualizar cantidades, calcular subtotales y obtener el total de compra.
 
-- **productos/**: administra el catálogo de productos mediante operaciones de registro, consulta, búsqueda, actualización de precios y eliminación.
+### 7.5. Gestión de pedidos
 
-- **main.go**: es el punto de entrada del programa. Desde este archivo se importan los paquetes y se ejecutan las operaciones de los diferentes módulos.
+Permite crear pedidos asociados a clientes y carritos de compra, calcular el total, consultar información, actualizar estados y eliminar registros.
 
-- **go.mod**: identifica el módulo de Go y permite organizar las importaciones internas del proyecto.
+### 7.6. Gestión de ventas
 
-- **README.md**: contiene la descripción y documentación general del sistema.
+Permite crear ventas a partir de pedidos, registrar operaciones, consultar información, actualizar estados y eliminar registros.
 
-- **.gitignore**: especifica los archivos que Git debe ignorar durante el control de versiones.
+### 7.7. Concurrencia
 
-## Explicación de los módulos implementados
+Se implementan mecanismos de concurrencia mediante:
 
-### 1. Gestión de productos
+- Goroutines: ejecución de tareas concurrentes.
+- WaitGroup: sincronización y espera de tareas.
+- Channels: comunicación entre goroutines.
 
-Este módulo permite administrar el catálogo de productos comercializados por LOTEIM.
+### 7.8. Servicios web
 
-Cada producto contiene un código identificador, nombre, categoría y precio.
+El proyecto incorpora un servidor HTTP en Go que permite consultar y registrar información mediante solicitudes GET y POST.
 
-Entre sus operaciones se encuentran:
+Los datos se reciben y responden utilizando JSON.
 
-- Registrar productos.
-- Mostrar el catálogo.
-- Buscar productos mediante su código.
-- Actualizar precios.
-- Eliminar productos.
-- Comprobar que no existan códigos duplicados.
+## 8. Estructura del proyecto
 
-El modelo del producto se encuentra separado de las operaciones de administración del catálogo.
+El proyecto utiliza una organización modular mediante paquetes de Go.
 
-### 2. Gestión de clientes
+- **carrito/**: operaciones del carrito de compras.
+- **clientes/**: estructura y datos de los clientes.
+- **concurrencia/**: implementación de goroutines y channels.
+- **gestion_clientes/**: administración de clientes.
+- **gestion_materiales/**: administración del inventario.
+- **materiales/**: estructura de los materiales.
+- **modelos/**: estructura principal de productos.
+- **productos/**: operaciones del catálogo de productos.
+- **pedidos/**: gestión de pedidos.
+- **ventas/**: gestión de ventas.
+- **servicios_web/**: servidor HTTP, rutas y operaciones JSON.
+- **main.go**: punto de entrada y ejecución del sistema.
+- **go.mod**: configuración del módulo de Go.
+- **README.md**: documentación general del proyecto.
 
-Este módulo permite administrar la información de las personas que utilizan el sistema.
-
-Los datos del cliente incluyen identificación, nombre, correo electrónico y teléfono.
-
-Sus operaciones permiten:
-
-- Registrar clientes.
-- Mostrar los clientes registrados.
-- Buscar clientes por identificación.
-- Actualizar nombres, correos y teléfonos.
-- Eliminar clientes.
-- Validar identificaciones duplicadas y datos obligatorios.
-
-### 3. Gestión de inventario de materiales
-
-Este módulo permite controlar los materiales que utiliza la empresa para sus productos.
-
-Se consideran materiales como telas, tubos de aluminio, cadenas, mecanismos, soportes, perfiles y lonas.
-
-Cada material posee un código, nombre, unidad de medida y cantidad disponible.
-
-Las operaciones implementadas son:
-
-- Registrar materiales.
-- Mostrar el inventario.
-- Buscar materiales por código.
-- Actualizar las cantidades disponibles.
-- Eliminar materiales.
-- Validar que las cantidades no sean negativas.
-
-### 4. Carrito de compras
-
-Este módulo permite administrar los productos seleccionados para una compra.
-
-Sus funcionalidades incluyen:
-
-- Crear un carrito vacío.
-- Agregar productos.
-- Consultar los productos agregados.
-- Actualizar cantidades.
-- Calcular subtotales.
-- Calcular el total de la compra.
-- Eliminar productos del carrito.
-
-El cálculo del subtotal se realiza multiplicando el precio del producto por la cantidad seleccionada. El total corresponde a la suma de los subtotales.
-
-### 5. Gestión de pedidos
-
-Este módulo forma parte del alcance del proyecto y está pendiente de desarrollo.
-
-Su finalidad será administrar los pedidos realizados por los clientes y relacionarlos con los productos seleccionados.
-
-### 6. Gestión de ventas
-
-Este módulo forma parte del alcance del proyecto y está pendiente de desarrollo.
-
-Su finalidad será administrar la información correspondiente a las ventas realizadas en el sistema.
-
-## Conceptos de programación aplicados
-
-Durante el desarrollo se utilizan diferentes conceptos del lenguaje Go.
+## 9. Conceptos de programación aplicados
 
 ### Unidad 1 y Unidad 2
 
@@ -210,131 +127,198 @@ Durante el desarrollo se utilizan diferentes conceptos del lenguaje Go.
 - Estructuras iterativas.
 - Funciones.
 - Paquetes e importaciones.
-- Arrays.
-- Slices.
-- Maps.
+- Arrays, slices y maps.
 
-### Unidad 3: Programación orientada a objetos en Go
-
-Se trabajan conceptos relacionados con la organización de datos y comportamientos:
+### Unidad 3: encapsulación, interfaces y manejo de errores
 
 **Encapsulación**
-- Protección de los atributos de las estructuras mediante identificadores no exportados.
-- Uso de métodos getters y setters.
-- Validación de información antes de modificar atributos.
+- Protección de atributos mediante campos no exportados.
+- Métodos getters y setters.
+- Validación de información.
 
 **Manejo de errores**
 - Creación y devolución de errores.
 - Validación de precios y cantidades.
-- Control de registros duplicados.
+- Control de códigos duplicados.
 - Comprobación de resultados de las operaciones.
 
 **Interfaces y polimorfismo**
-- Estudio de interfaces para definir comportamientos.
-- Implementación de interfaces en tipos de Go.
-- Aplicación del polimorfismo mediante interfaces, según los requerimientos académicos.
+- Definición de interfaces.
+- Implementación de interfaces en estructuras.
+- Aplicación del polimorfismo.
 
-## Enfoque de programación funcional
+### Unidad 4: concurrencia y servicios web
 
-El proyecto busca aplicar principios de programación funcional en las operaciones correspondientes.
+**Concurrencia**
+- Implementación de goroutines.
+- Sincronización mediante WaitGroup.
+- Comunicación mediante channels.
 
-Se utilizan funciones reutilizables, parámetros y valores de retorno, cálculos independientes y separación de responsabilidades.
+**Servicios web**
+- Creación de un servidor HTTP.
+- Configuración de rutas.
+- Manejo de solicitudes GET y POST.
+- Serialización de datos a JSON.
+- Deserialización de JSON a estructuras de Go.
+- Validación de datos recibidos.
 
-También se procura evitar modificaciones innecesarias de los datos compartidos, utilizando nuevas colecciones cuando corresponde.
+## 10. Servicios web implementados
 
-## Validaciones y pruebas
+LOTEIM dispone de ocho endpoints HTTP implementados y probados.
 
-Durante el desarrollo se han realizado pruebas para comprobar el funcionamiento de los módulos implementados.
+| N.º | Método | Endpoint | Funcionalidad |
+|---|---|---|---|
+| 1 | GET | `/api/productos` | Consultar productos. |
+| 2 | POST | `/api/productos/registrar` | Registrar productos. |
+| 3 | GET | `/api/clientes` | Consultar clientes. |
+| 4 | POST | `/api/clientes/registrar` | Registrar clientes. |
+| 5 | GET | `/api/materiales` | Consultar materiales. |
+| 6 | POST | `/api/materiales/registrar` | Registrar materiales. |
+| 7 | GET | `/api/pedidos` | Consultar pedidos. |
+| 8 | GET | `/api/ventas` | Consultar ventas. |
 
-Entre ellas se encuentran:
+### Ejemplos de solicitudes POST
 
-- Registro de productos y clientes.
-- Comprobación de códigos e identificaciones duplicados.
-- Búsqueda de registros existentes y no existentes.
-- Actualización de precios y datos de clientes.
-- Rechazo de precios o cantidades no válidas.
-- Registro y actualización de materiales.
-- Eliminación de registros.
-- Incorporación de productos al carrito.
-- Actualización de cantidades y cálculo de totales.
+**Registrar un producto**
 
-## Almacenamiento de información
+```json
+{
+  "codigo": "P003",
+  "nombre": "Cortina Romana",
+  "categoria": "Cortinas",
+  "precio": 75
+}
+```
 
-En la etapa actual, la información se administra en memoria mediante estructuras y slices de Go.
+**Registrar un cliente**
 
-El proyecto todavía no utiliza una base de datos externa.
+```json
+{
+  "identificacion": "1712345678",
+  "nombre": "Maria Fernanda Lopez",
+  "correo": "maria@gmail.com",
+  "telefono": "0991234567"
+}
+```
 
-## Instalación y ejecución
+**Registrar un material**
+
+```json
+{
+  "codigo": "MAT002",
+  "nombre": "Tubo de aluminio",
+  "unidad": "unidades",
+  "cantidad": 15
+}
+```
+
+### Dirección del servidor
+
+El servidor se ejecuta localmente en:
+
+`http://localhost:8080`
+
+Las rutas GET pueden consultarse desde el navegador o mediante herramientas de solicitudes HTTP. Las rutas POST reciben datos JSON.
+
+## 11. Validaciones y pruebas
+
+Durante el desarrollo se realizaron pruebas para comprobar el funcionamiento de los módulos y servicios web.
+
+Entre las validaciones realizadas se encuentran:
+
+- Registro y consulta de productos.
+- Validación de códigos duplicados.
+- Registro y consulta de clientes.
+- Validación de identificaciones duplicadas.
+- Actualización de datos.
+- Rechazo de cantidades negativas.
+- Registro y consulta de materiales.
+- Incorporación y actualización de productos en el carrito.
+- Cálculo de totales de compra.
+- Creación y consulta de pedidos.
+- Registro y consulta de ventas.
+- Pruebas de endpoints mediante navegador y PowerShell.
+- Comprobación de respuestas JSON.
+- Ejecución de tareas concurrentes.
+
+## 12. Almacenamiento de información
+
+En la etapa actual, el sistema administra la información en memoria mediante estructuras y slices de Go.
+
+No se utiliza todavía una base de datos externa. Por este motivo, los datos de prueba se restablecen cuando el programa se vuelve a ejecutar.
+
+## 13. Instalación y ejecución
 
 ### Requisitos
 
 - Go instalado.
 - Visual Studio Code.
 - Extensión de Go para Visual Studio Code (recomendada).
+- Git (para gestionar el repositorio).
 
-### Ejecución
+### Compilación
 
-Abrir una terminal en la carpeta raíz del proyecto y ejecutar:
+Desde la carpeta raíz del proyecto ejecutar:
 
-```bash
+```powershell
 go build ./...
 ```
 
-Para ejecutar el programa:
+### Ejecución
 
-```bash
+```powershell
 go run .
 ```
 
-## Control de versiones
+### Acceso a los servicios web
 
-El proyecto utiliza Git para el seguimiento de los cambios y GitHub como plataforma de alojamiento del repositorio.
+Con el servidor activo, se pueden consultar los endpoints desde:
 
-Esto permite conservar los avances del desarrollo y mantener un historial de modificaciones.
+`http://localhost:8080`
 
-## Estado actual del proyecto
+Para detener el servidor se utiliza `Ctrl + C` en la terminal donde se está ejecutando.
 
-**Funcionalidades implementadas y probadas:**
+## 14. Control de versiones
+
+El proyecto utiliza Git para gestionar el historial de cambios y GitHub para alojar el código fuente.
+
+Repositorio:
+
+https://github.com/Eddy-gif-hub/LOTEIM
+
+## 15. Estado actual del proyecto
+
+**Funcionalidades implementadas:**
 
 - Gestión de productos.
 - Gestión de clientes.
-- Gestión de inventario de materiales.
+- Gestión de materiales.
 - Carrito de compras.
-
-**Funcionalidades pendientes:**
-
 - Gestión de pedidos.
 - Gestión de ventas.
-- Integración del inventario con los pedidos.
-- Menú principal de consola.
-- Integración y pruebas generales.
+- Validaciones y manejo de errores.
+- Encapsulación, interfaces y polimorfismo.
+- Concurrencia mediante goroutines y channels.
+- Servidor HTTP.
+- Ocho servicios web.
+- Serialización y deserialización JSON.
+
+**Aspectos previstos para futuras mejoras:**
+
+- Incorporación de una base de datos.
+- Desarrollo de una interfaz gráfica para usuarios.
+- Integración más amplia entre inventario, pedidos y ventas.
+- Implementación de nuevas operaciones para los servicios web.
+- Mejoras de seguridad y autenticación.
+
+## 16. Conclusión
+
+LOTEIM es un proyecto académico desarrollado en Go que permite aplicar los conocimientos adquiridos durante las unidades de programación.
+
+Mediante su estructura modular se separan las responsabilidades de cada funcionalidad, facilitando la organización y el mantenimiento del código.
+
+Durante el desarrollo se aplicaron conceptos de programación funcional, estructuras, métodos, encapsulación, manejo de errores, interfaces, polimorfismo, concurrencia y servicios web.
+
+La implementación de los ocho endpoints permite intercambiar información mediante solicitudes HTTP y JSON, ampliando las posibilidades de evolución del sistema hacia una plataforma de comercio electrónico más completa.
 
 
-**1.1. Funcionalidades implementadas y probadas:**
-
-1. Gestión de productos.
-2. Gestión de clientes.
-3. Gestión de inventario de materiales.
-4. Carrito de compras.
-5. Gestión de pedidos.
-6. Gestión de ventas.
-7. Validación de datos y control de errores.
-8. Aplicación de encapsulamiento mediante estructuras y métodos.
-9. Implementación de interfaces y polimorfismo.
-
-**1.2. Funcionalidades pendientes:**
-
-1. Integración del inventario de materiales con los pedidos.
-2. Menú principal de consola para acceder a los módulos.
-3. Pruebas generales de integración del sistema.
-4. Mejoras en las operaciones y validaciones de los módulos.
-
-## 2. Conclusión
-
-LOTEIM es un proyecto académico desarrollado en Go que busca aplicar los conocimientos adquiridos durante las unidades de programación.
-
-Su estructura modular permite separar las responsabilidades de cada parte del sistema y facilita su desarrollo progresivo.
-
-Mediante este proyecto se ponen en práctica conceptos como estructuras, funciones, métodos, paquetes, slices, encapsulamiento, validaciones, manejo de errores, interfaces y polimorfismo.
-
-Además, se aplican principios de programación funcional en las operaciones correspondientes, utilizando funciones reutilizables y separando las responsabilidades del sistema.

@@ -4,12 +4,14 @@ import (
 	"fmt"
 	"loteim/carrito"
 	"loteim/clientes"
+	"loteim/concurrencia"
 	"loteim/gestion_clientes"
 	"loteim/gestion_materiales"
 	"loteim/materiales"
 	"loteim/modelos"
 	"loteim/pedidos"
 	"loteim/productos"
+	"loteim/servicios_web"
 	"loteim/ventas"
 )
 
@@ -290,6 +292,13 @@ func main() {
 	// Mostramos el catalogo actualizado.
 	gestion_clientes.MostrarClientes(catalogoClientes)
 
+	// Volvemos a registrar el cliente para las pruebas del servicio web.
+	catalogoClientes, err = gestion_clientes.RegistrarCliente(catalogoClientes, cliente)
+
+	if err != nil {
+		fmt.Println("Error al preparar el cliente para el servidor:", err)
+	}
+
 	// CATALOGO DE INVENTARIO DE MATERIALES
 
 	// ========================================
@@ -390,6 +399,20 @@ func main() {
 	}
 
 	// Mostramos el inventario actualizado.
+	gestion_materiales.MostrarMateriales(catalogoMateriales)
+
+	// Volvemos a registrar el material para las pruebas del servicio web.
+	catalogoMateriales, err = gestion_materiales.RegistrarMaterial(
+		catalogoMateriales,
+		materialTela,
+	)
+
+	if err != nil {
+		fmt.Println("Error al preparar el material para el servidor:", err)
+	}
+
+	fmt.Println("\n===== VERIFICACION DE MATERIALES =====")
+	fmt.Println("Cantidad de materiales:", len(catalogoMateriales))
 	gestion_materiales.MostrarMateriales(catalogoMateriales)
 
 	// ========================================
@@ -608,6 +631,12 @@ func main() {
 						fmt.Println("\n========== VENTAS DESPUES DE ELIMINAR ==========")
 						ventas.MostrarVentas(catalogoVentas)
 					}
+					// Volvemos a registrar la venta para las pruebas del servicio web.
+					catalogoVentas, err = ventas.RegistrarVenta(catalogoVentas, venta)
+
+					if err != nil {
+						fmt.Println("Error al preparar la venta para el servidor:", err)
+					}
 				}
 
 				// Buscamos nuevamente el pedido para comprobar su estado.
@@ -630,6 +659,13 @@ func main() {
 
 				// Mostramos el catalogo actualizado.
 				pedidos.MostrarPedidos(catalogoPedidos)
+
+				// Volvemos a registrar el pedido para las pruebas del servicio web.
+				catalogoPedidos, err = pedidos.RegistrarPedido(catalogoPedidos, pedido)
+
+				if err != nil {
+					fmt.Println("Error al preparar el pedido para el servidor:", err)
+				}
 			}
 		}
 	}
@@ -649,5 +685,24 @@ func main() {
 
 	// Comprobamos el total despues de eliminar el producto.
 	fmt.Println("Total despues de eliminar:", miCarrito.CalcularTotal())
+	fmt.Println("\n===== PRUEBA DE CONCURRENCIA =====")
+	concurrencia.EjecutarConsulta()
+	fmt.Println("\n===== PRUEBA DE CHANNELS =====")
+	concurrencia.EnviarResultado()
+	// Verificamos los materiales antes de iniciar el servidor.
+	fmt.Println("\n===== VERIFICACION FINAL DE MATERIALES =====")
+	fmt.Println("Cantidad de materiales:", len(catalogoMateriales))
+	gestion_materiales.MostrarMateriales(catalogoMateriales)
 
+	fmt.Println("\n===== VERIFICACION DE PEDIDOS =====")
+	fmt.Println("Cantidad de pedidos:", len(catalogoPedidos))
+	pedidos.MostrarPedidos(catalogoPedidos)
+
+	// Verificamos las ventas antes de iniciar el servidor.
+	fmt.Println("\n===== VERIFICACION FINAL DE VENTAS =====")
+	fmt.Println("Cantidad de ventas:", len(catalogoVentas))
+	ventas.MostrarVentas(catalogoVentas)
+
+	// Iniciar el servidor web de LOTEIM.
+	servicios_web.IniciarServidor(catalogo, &catalogoClientes, &catalogoMateriales, &catalogoPedidos, &catalogoVentas)
 }
